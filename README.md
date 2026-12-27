@@ -45,26 +45,33 @@ Remember that every idea will also include the existing User schema.
 
 Come up with three potential project ideas:
 
-- Idea 1:
-- Idea 2:
-- Idea 3:
+- Idea 1: A fitness and workout tracker where people can log their daily workouts and specific exercises
+  
+- Idea 2: A recipe sharing app where users can post meals with ingredients and instructions.
+
+  
+- Idea 3: A restaurant discovery app where people can save spots they've tried and leave reviews.
 
 ## 2. Choose a Project
 
 **What is your application about?**
-
+I'm going with the (Fitness Tracker), it's a simple app where people can log their workouts, keep track of the exercises they did (sets, reps, weight), and look back at their progress over time.
 
 **Who would use your application?**
+Anyone who works out regularly
 
+whether they're hitting the gym, working out at home, or just trying to stay consistent and stop forgetting how much weight they lifted last week
 
 **What problem does your application solve, or what does it help users accomplish?**
+most people either track workouts in their phone's messy Notes app or forget what they did in their last session
 
+This gives them one clean spot to log everything and actually see their consistency.
 
 **What are three things users should be able to do in your application?**
 
--
--
--
+- Log a new workout with a date, title, and notes about how it went
+- Add, edit, or delete exercises inside a workout (sets, reps, weight)
+- Browse their past workout history and filter for any specific day.
 
 ## 3. Brainstorm Your Data
 
@@ -93,6 +100,8 @@ As you brainstorm, consider what type of information each field will store.
 - **ObjectId:** An ID that can reference another document, such as the user who created a post.
 - **Embedded schema:** Information stored inside another document, such as comments inside a maintenance request.
 
+
+
 ### What about information with limited choices?
 
 Sometimes we want a field to accept only certain values.
@@ -107,7 +116,15 @@ Mongoose allows us to limit the accepted values of a String or Number field usin
 
 You don't need to know how to write an `enum` yet. Just consider whether any of your fields should have a limited set of possible values.
 
+
+
 ### Your First Additional Schema
+- title: String
+- date: Date
+- duration: Number
+- category: String 
+- notes: String
+- owner: ObjectId (references the User)
 
 **What details do you need to store?**
 
@@ -128,7 +145,12 @@ Your fields:
 -
 
 ### Your Second Additional Schema
-
+- name: String
+- sets : Number
+- reps: Number
+- weight: Number
+- isCompleted: Boolean
+  
 **What details do you need to store?**
 
 -
@@ -157,7 +179,8 @@ Keep the existing username and password fields, but feel free to add more!
 
 **What additional information, if any, would you like to store about your users? (Put NONE if you don't want to change the User schema at all)**
 
--
+- displayName — String
+- fitnessGoal — String 
 
 ### User Roles (Optional)
 
@@ -179,10 +202,10 @@ Other applications might have roles such as:
 You are not required to implement multiple roles. Many applications work perfectly well with just one type of user.
 
 **Would your application benefit from different user roles?**
-
+NO
 
 **If yes, what would those roles be, and what could each role do?**
-
+N/A
 
 ## 5. Think About Relationships
 
@@ -195,12 +218,13 @@ These relationships allowed us to identify which user a particular piece of data
 Your application must also have at least one relationship between an additional schema and the User schema.
 
 **Which of your schemas will be related to the User schema?**
-
+The Workout schema
 
 **Describe the relationship in a sentence.**
 
 For example: Each maintenance request belongs to the user who submitted it.
 
+Each workout belongs to the user who logged it, so users only see and manage their own workout history.
 
 ## 6. Think About Functionality and Permissions
 
@@ -212,15 +236,18 @@ Your application must have full CRUD functionality for at least one of your addi
 - **Delete:** Remove existing data.
 
 **Which model will have full CRUD functionality?**
-
+Workout: (Create a new workout, Read past workouts, Update workout details, Delete a workout)
 
 **What actions should require a user to be signed in?**
 
+Pretty much everything related to datacreating, viewing, editing, and deleting workouts and exercises should all require the user to be signed in using `isSignedIn`
 
+Unauthenticated visitors should just see the landing page with sign-in/sign-up options.
 
 ## 7. Choose a Visual Theme
 
 Your application should have a consistent appearance.
+
 
 Start thinking about how you would like your application to look and feel.
 
@@ -234,13 +261,14 @@ For example:
 - Dark and futuristic
 
 **Which style would suit your application?**
-
+Minimal, clean, and modern
+maybe a dark mode look since a lot of gym apps use that
 
 **What colors would you like to use?**
-
+Not decided yet
 
 **Are there any websites or applications that inspire you?**
-
+Apps like Home workout it is simple, easy to glance at and tap through while resting between sets.
 
 You do not need to create a wireframe or choose exact colors yet.
 
@@ -268,11 +296,11 @@ You don't need to know how these services work yet. Keep in mind that some publi
 
 **Are there any additional features or APIs you would be interested in exploring?**
 
--
--
+- An exercise database API (like ExerciseDB) so users can search exercises instead of typing every single one manually.
+- A basic chart or stats summary showing total workouts completed per week/month.
 
 **How would these features benefit your application's users?**
-
+It saves them from typing everything out from scratch and makes the app feel way more motivating when they can actually see their streaks and progress visually.
 
 ## 9. Start Thinking About User Stories
 
@@ -292,6 +320,6 @@ Write three possible user stories for your application.
 
 If you are considering multiple user roles, remember to think about each type of user.
 
-1.
-2.
-3.
+1. As a user, I want to log a new workout with my exercises so that I can keep track of what I did today.
+2. As a user, I want to edit or delete a past workout so that I can fix any mistakes I made when logging.
+3. As a user, I want to view my past workout history so that I can check how much weight or how many reps I did last time.

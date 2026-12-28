@@ -119,12 +119,7 @@ You don't need to know how to write an `enum` yet. Just consider whether any of 
 
 
 ### Your First Additional Schema
-- title: String
-- date: Date
-- duration: Number
-- category: String 
-- notes: String
-- owner: ObjectId (references the User)
+
 
 **What details do you need to store?**
 
@@ -138,11 +133,12 @@ For example:
 
 Your fields:
 
--
--
--
--
--
+- title: String
+- date: Date
+- duration: Number
+- category: enum 
+- notes: String
+- owner: ObjectId (references the User)
 
 ### Your Second Additional Schema
 - name: String
